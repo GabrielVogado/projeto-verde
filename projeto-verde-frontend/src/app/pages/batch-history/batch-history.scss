@@ -1,0 +1,93 @@
+// Historico de Rastreabilidade
+
+.bh-filters {
+  margin: 1rem;
+  &__title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--green-primary);
+    margin-bottom: 0.75rem;
+  }
+  &__row {
+    display: flex;
+    gap: 0.75rem;
+    .pv-field { flex: 1; margin-bottom: 0.75rem; }
+  }
+}
+
+.bh-list {
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-bottom: 2rem;
+}
+
+.bh-row {
+  background: #fff;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+
+  &__qr { flex-shrink: 0; }
+  &__info { flex: 1; min-width: 0; }
+
+  &__label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__date {
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 0.15rem;
+  }
+
+  &__meta { margin-top: 0.35rem; }
+
+  &__view {
+    background: var(--green-light);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    &:active { opacity: 0.7; }
+  }
+}
+
+.bh-qr-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  border: 1px solid #eee;
+}
+
+.bh-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  &--activities { background: var(--green-light); color: var(--green-primary); }
+}
+
+.bh-count {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #999;
+  padding: 0.5rem 0 1.5rem;
+}
+

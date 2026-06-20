@@ -1,0 +1,55 @@
+<ng-container *ngIf="visible">
+
+  <!-- Barra de navegação inferior fixa -->
+  <nav class="nav-bottom" role="navigation">
+    <button *ngFor="let tab of bottomTabs"
+            class="nav-bottom__tab"
+            [class.nav-bottom__tab--active]="tab.menu ? open : isTabActive(tab.path)"
+            (click)="onTab(tab)">
+      <span class="nav-bottom__icon">{{ tab.icon }}</span>
+      <span class="nav-bottom__label">{{ tab.label }}</span>
+    </button>
+  </nav>
+
+  <!-- Backdrop -->
+  <div class="nav-backdrop" *ngIf="open" (click)="close()"></div>
+
+  <!-- Drawer lateral -->
+  <aside class="nav-drawer" [class.nav-drawer--open]="open" role="navigation">
+
+    <div class="nav-drawer__header">
+      <span class="nav-drawer__logo">🌱 Plano Verde</span>
+      <span class="nav-drawer__user" *ngIf="producerName">Olá, {{ producerName }}</span>
+    </div>
+
+    <button class="nav-back" (click)="back()">‹ Voltar</button>
+
+    <nav class="nav-section">
+      <span class="nav-section__title">Navegação</span>
+      <button *ngFor="let link of globalLinks"
+              class="nav-link"
+              [class.nav-link--active]="isActive(link.path)"
+              (click)="go(link.path)">
+        <span class="nav-link__icon">{{ link.icon }}</span>
+        <span class="nav-link__label">{{ link.label }}</span>
+      </button>
+    </nav>
+
+    <nav class="nav-section" *ngIf="farmLinks.length">
+      <span class="nav-section__title">Propriedade Atual</span>
+      <button *ngFor="let link of farmLinks"
+              class="nav-link"
+              [class.nav-link--active]="isActive(link.path)"
+              (click)="go(link.path)">
+        <span class="nav-link__icon">{{ link.icon }}</span>
+        <span class="nav-link__label">{{ link.label }}</span>
+      </button>
+    </nav>
+
+    <button class="nav-logout" (click)="logout()">
+      <span class="nav-link__icon">🚪</span>
+      <span class="nav-link__label">Sair</span>
+    </button>
+  </aside>
+
+</ng-container>

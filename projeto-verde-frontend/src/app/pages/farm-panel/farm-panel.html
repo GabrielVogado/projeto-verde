@@ -1,0 +1,44 @@
+<div class="pv-page">
+  <header class="pv-header fp-header">
+    <button class="fp-back" (click)="goBack()">‹</button>
+    <div class="fp-header-content">
+      <span class="pv-logo">🌱 Plano Verde</span>
+      <h1 *ngIf="farm">{{ farm.name }}</h1>
+      <h1 *ngIf="!farm && !loading">Propriedade</h1>
+      <p class="pv-subtitle" *ngIf="farm">{{ farm.mainCrop }}</p>
+    </div>
+  </header>
+
+  <!-- Stats strip -->
+  <div class="fp-stats" *ngIf="farm">
+    <div class="fp-stat">
+      <span class="fp-stat__value">{{ farm.totalActivities }}</span>
+      <span class="fp-stat__label">Manejos</span>
+    </div>
+    <div class="fp-stat">
+      <span class="fp-stat__value">{{ farm.totalBatches }}</span>
+      <span class="fp-stat__label">Lotes Fechados</span>
+    </div>
+    <div class="fp-stat" *ngIf="farm.location">
+      <span class="fp-stat__value">📍</span>
+      <span class="fp-stat__label">GPS Ativo</span>
+    </div>
+  </div>
+
+  <!-- Menu de opções -->
+  <nav class="fp-menu">
+    <button
+      *ngFor="let item of menuItems"
+      class="fp-menu-item"
+      (click)="navigate(item.route)"
+      [style.--item-color]="item.color">
+
+      <span class="fp-menu-item__icon">{{ item.icon }}</span>
+      <div class="fp-menu-item__text">
+        <span class="fp-menu-item__title">{{ item.title }}</span>
+        <span class="fp-menu-item__desc">{{ item.description }}</span>
+      </div>
+      <span class="fp-menu-item__arrow">›</span>
+    </button>
+  </nav>
+</div>

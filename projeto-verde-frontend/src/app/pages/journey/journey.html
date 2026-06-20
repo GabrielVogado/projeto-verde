@@ -1,0 +1,89 @@
+<div class="pv-page">
+  <header class="pv-header fp-header">
+    <button class="fp-back" (click)="goBack()">‹</button>
+    <div class="fp-header-content">
+      <span class="pv-logo">🌱 Plano Verde</span>
+      <h1>Jornada do Produto</h1>
+      <p class="pv-subtitle">Auditoria completa de manejos</p>
+    </div>
+  </header>
+
+  <!-- Resumo + Filtros -->
+  <div class="jn-summary" *ngIf="!loading && allItems.length > 0">
+    <button class="jn-filter-btn"
+            [class.jn-filter-btn--active]="filterMode === 'all'"
+            (click)="applyFilter('all')">
+      Todos <span class="jn-filter-count">{{ allItems.length }}</span>
+    </button>
+    <button class="jn-filter-btn jn-filter-btn--linked"
+            [class.jn-filter-btn--active]="filterMode === 'linked'"
+            (click)="applyFilter('linked')">
+      🔒 Em Lote <span class="jn-filter-count">{{ linkedCount }}</span>
+    </button>
+    <button class="jn-filter-btn jn-filter-btn--unlinked"
+            [class.jn-filter-btn--active]="filterMode === 'unlinked'"
+            (click)="applyFilter('unlinked')">
+      📝 Livres <span class="jn-filter-count">{{ unlinkedCount }}</span>
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="pv-loading pv-mx">Carregando jornada...</div>
+  <div *ngIf="errorMessage" class="pv-alert pv-alert--error pv-mx">{{ errorMessage }}</div>
+
+  <div *ngIf="!loading && allItems.length === 0" class="pv-empty pv-mx">
+    Nenhum manejo registrado. Comece pelo Diário de Manejo!
+  </div>
+
+  <!-- Timeline vertical de auditoria -->
+  <div class="jn-timeline" *ngIf="!loading && filteredItems.length > 0">
+    <div
+      *ngFor="let item of filteredItems; let last = last"
+      class="jn-item"
+      [class.jn-item--linked]="item.linked">
+
+      <!-- Linha de conexão -->
+      <div class="jn-item__line" *ngIf="!last"></div>
+
+      <!-- Nó -->
+      <div class="jn-item__node"
+           [style.background-color]="getActivityColor(item.activityType)">
+        {{ getActivityIcon(item.activityType) }}
+      </div>
+
+      <!-- Card de auditoria -->
+      <div class="jn-item__card">
+
+        <!-- Badge de status -->
+        <div class="jn-status-row">
+          <span class="jn-type" [style.color]="getActivityColor(item.activityType)">
+            {{ item.activityTypeLabel }}
+          </span>
+          <span class="jn-badge" [class.jn-badge--linked]="item.linked">
+            {{ item.linked ? '🔒 Lote fechado' : '📝 Livre' }}
+          </span>
+        </div>
+
+        <div class="jn-date">{{ item.registeredAt | date:'dd/MM/yyyy · HH:mm' }}</div>
+        <div class="jn-desc">{{ item.description }}</div>
+
+        <!-- Link do lote vinculado -->
+        <div class="jn-batch" *ngIf="item.linked && item.batchPublicId">
+          <span class="jn-batch__label">
+            📦 {{ item.batchLabel || 'Lote #' + item.batchId }}
+          </span>
+          <button class="jn-batch__btn"
+                  (click)="viewBatch(item.batchPublicId!)"
+                  title="Ver portal público deste lote">
+            Ver ›
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vazio após filtro -->
+  <div *ngIf="!loading && allItems.length > 0 && filteredItems.length === 0"
+       class="pv-empty pv-mx">
+    Nenhum manejo nesta categoria.
+  </div>
+</div>

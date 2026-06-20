@@ -1,0 +1,51 @@
+<div class="pv-page">
+  <header class="pv-header">
+    <span class="pv-logo">🌱 Plano Verde</span>
+    <h1>Minha Propriedade</h1>
+    <p class="pv-subtitle">Cadastre sua fazenda uma única vez</p>
+  </header>
+
+  <div class="pv-card">
+    <div *ngIf="successMessage" class="pv-alert pv-alert--success">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="pv-alert pv-alert--error">{{ errorMessage }}</div>
+
+    <div class="pv-field">
+      <label for="name">Nome da Fazenda *</label>
+      <input id="name" type="text" [(ngModel)]="farm.name"
+             placeholder="Ex: Sítio Bela Vista" class="pv-input" />
+    </div>
+
+    <div class="pv-field">
+      <label for="location">Localização</label>
+      <div class="pv-location-row">
+        <input id="location" type="text" [(ngModel)]="farm.location"
+               placeholder="Endereço ou coordenadas" class="pv-input" />
+        <button class="pv-btn pv-btn--secondary pv-btn--icon"
+                (click)="useCurrentLocation()" [disabled]="locating" title="Usar minha localização">
+          <span *ngIf="!locating">📍</span>
+          <span *ngIf="locating" class="pv-spinner">⏳</span>
+        </button>
+      </div>
+      <small *ngIf="farm.latitude" class="pv-hint">
+        GPS: {{ farm.latitude | number:'1.5-5' }}, {{ farm.longitude | number:'1.5-5' }}
+      </small>
+    </div>
+
+    <div class="pv-field">
+      <label for="mainCrop">Cultura Principal *</label>
+      <input id="mainCrop" type="text" [(ngModel)]="farm.mainCrop"
+             placeholder="Ex: Café Especial Catuaí" class="pv-input" />
+    </div>
+
+    <div class="pv-field">
+      <label for="photoUrl">URL da Foto (opcional)</label>
+      <input id="photoUrl" type="url" [(ngModel)]="farm.photoUrl"
+             placeholder="https://..." class="pv-input" />
+    </div>
+
+    <button class="pv-btn pv-btn--primary pv-btn--full" (click)="saveFarm()" [disabled]="saving">
+      <span *ngIf="!saving">💾 Salvar Fazenda</span>
+      <span *ngIf="saving">Salvando...</span>
+    </button>
+  </div>
+</div>

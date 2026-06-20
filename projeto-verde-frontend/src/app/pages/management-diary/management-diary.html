@@ -1,0 +1,57 @@
+<div class="pv-page">
+  <header class="pv-header">
+    <span class="pv-logo">🌱 Plano Verde</span>
+    <h1>Diário de Manejo</h1>
+    <p class="pv-subtitle">Registre cada ação da lavoura</p>
+  </header>
+
+  <div *ngIf="successMessage" class="pv-alert pv-alert--success pv-mx">{{ successMessage }}</div>
+  <div *ngIf="errorMessage"   class="pv-alert pv-alert--error pv-mx">{{ errorMessage }}</div>
+
+  <!-- Formulário de novo manejo (modal/expansível) -->
+  <div *ngIf="showForm" class="pv-card pv-card--form">
+    <h2>Novo Registro</h2>
+    <div class="pv-field">
+      <label for="actType">Tipo de Ação</label>
+      <select id="actType" [(ngModel)]="newActivity.activityType" class="pv-input pv-select">
+        <option *ngFor="let t of activityTypes" [value]="t.value">{{ t.label }}</option>
+      </select>
+    </div>
+    <div class="pv-field">
+      <label for="desc">Descrição</label>
+      <textarea id="desc" [(ngModel)]="newActivity.description"
+                rows="3" class="pv-input pv-textarea"
+                placeholder="Ex: Aplicado defensivo natural à base de óleo de neem..."></textarea>
+    </div>
+    <div class="pv-btn-group">
+      <button class="pv-btn pv-btn--primary" (click)="registerActivity()" [disabled]="saving">
+        {{ saving ? 'Registrando...' : 'Registrar ✅' }}
+      </button>
+      <button class="pv-btn pv-btn--ghost" (click)="showForm = false">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Botão + grande (mobile-first) -->
+  <button *ngIf="!showForm" class="pv-fab" (click)="openForm()" title="Novo Registro de Manejo">
+    +
+  </button>
+
+  <!-- Lista de atividades -->
+  <div class="pv-activities">
+    <div *ngIf="activities.length === 0" class="pv-empty">
+      Nenhum manejo registrado ainda. Toque no <strong>+</strong> para começar!
+    </div>
+    <div *ngFor="let act of activities" class="pv-activity-card">
+      <div class="pv-activity-type">{{ act.activityTypeLabel || act.activityType }}</div>
+      <div class="pv-activity-desc">{{ act.description }}</div>
+      <div class="pv-activity-date">{{ act.registeredAt | date:'dd/MM/yyyy HH:mm' }}</div>
+    </div>
+  </div>
+
+  <!-- Ação de fechar lote -->
+  <div class="pv-footer-action">
+    <button class="pv-btn pv-btn--success pv-btn--full" (click)="goToBatchClose()">
+      📦 Fechar Lote e Gerar QR Code
+    </button>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+// Estilos específicos do Fechar Lote
+// A maior parte dos estilos vem do design system global (styles.scss)
+
+.pv-page {
+  background: #f0f4f0;
+}
+
+// Garante que checkboxes grandes sejam fáceis de tocar no campo
+.pv-check-item {
+  min-height: 64px;
+}
+

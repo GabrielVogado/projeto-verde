@@ -1,0 +1,88 @@
+<!-- ══════════════ LOADING ══════════════ -->
+<div *ngIf="loading" class="pb-loading">
+  <div class="pb-spinner"></div>
+  <p>Verificando rastreabilidade...</p>
+</div>
+
+<!-- ══════════════ ERRO ══════════════ -->
+<div *ngIf="errorMessage && !loading" class="pb-error">
+  <span class="pb-error-icon">❌</span>
+  <h2>{{ errorMessage }}</h2>
+  <p>Verifique se o QR Code está correto.</p>
+</div>
+
+<!-- ══════════════ PORTAL DO CONSUMIDOR ══════════════ -->
+<div *ngIf="batch && !loading" class="pb-page">
+
+  <!-- Cabeçalho da fazenda -->
+  <header class="pb-hero">
+    <div class="pb-hero-bg"></div>
+    <div class="pb-hero-content">
+      <div *ngIf="batch.farm.photoUrl" class="pb-farm-photo-wrapper">
+        <img [src]="batch.farm.photoUrl" alt="Foto da fazenda" class="pb-farm-photo" />
+      </div>
+      <div *ngIf="!batch.farm.photoUrl" class="pb-farm-avatar">🏡</div>
+      <h1 class="pb-farm-name">{{ batch.farm.name }}</h1>
+      <p class="pb-farm-location" *ngIf="batch.farm.location">📍 {{ batch.farm.location }}</p>
+      <span class="pb-crop-badge">{{ batch.farm.mainCrop }}</span>
+    </div>
+    <div class="pb-verified-badge">
+      <span class="pb-badge-icon">✅</span>
+      <span class="pb-badge-text">Produção Verificada</span>
+    </div>
+  </header>
+
+  <!-- Info do lote -->
+  <section class="pb-batch-info">
+    <div class="pb-info-item">
+      <span class="pb-info-label">Lote</span>
+      <span class="pb-info-value">{{ batch.label || 'Sem nome' }}</span>
+    </div>
+    <div class="pb-info-item">
+      <span class="pb-info-label">Fechado em</span>
+      <span class="pb-info-value">{{ batch.closedAt | date:'dd/MM/yyyy' }}</span>
+    </div>
+    <div class="pb-info-item">
+      <span class="pb-info-label">Registros</span>
+      <span class="pb-info-value">{{ batch.activities.length }}</span>
+    </div>
+  </section>
+
+  <!-- Timeline de manejo -->
+  <section class="pb-timeline-section">
+    <h2 class="pb-timeline-title">🌿 Jornada do Produto</h2>
+    <p class="pb-timeline-subtitle">Do campo até você — com total transparência</p>
+
+    <div class="pb-timeline">
+      <div
+        *ngFor="let act of batch.activities; let i = index; let last = last"
+        class="pb-timeline-item"
+        [class.pb-timeline-item--last]="last"
+      >
+        <!-- Linha vertical -->
+        <div class="pb-timeline-line" *ngIf="!last"></div>
+
+        <!-- Ícone do nó -->
+        <div class="pb-timeline-node" [style.background-color]="getActivityColor(act.activityType)">
+          {{ getActivityIcon(act.activityType) }}
+        </div>
+
+        <!-- Conteúdo do card -->
+        <div class="pb-timeline-card">
+          <div class="pb-tl-date">{{ act.registeredAt | date:'dd/MM/yyyy · HH:mm' }}</div>
+          <div class="pb-tl-type" [style.color]="getActivityColor(act.activityType)">
+            {{ act.activityTypeLabel }}
+          </div>
+          <div class="pb-tl-desc">{{ act.description }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="pb-footer">
+    <span class="pb-footer-logo">🌱 Plano Verde</span>
+    <p>Rastreabilidade Orgânica — Powered by blockchain de confiança</p>
+    <small>UUID: {{ batch.publicId }}</small>
+  </footer>
+</div>

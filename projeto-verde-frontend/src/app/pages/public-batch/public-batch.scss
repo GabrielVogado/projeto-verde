@@ -1,0 +1,279 @@
+// ══════════════════════════════════════════════════════
+//  PUBLIC BATCH — Portal do Consumidor / Fiscal
+//  Mobile-first, clean & modern
+// ══════════════════════════════════════════════════════
+
+$green-primary:   #1b5e20;
+$green-light:     #e8f5e9;
+$green-mid:       #2e7d32;
+$gold:            #f9a825;
+$text-dark:       #1a1a1a;
+$text-muted:      #666;
+$surface:         #fff;
+$radius:          14px;
+
+// ─── Loading ─────────────────────────────────────────
+
+.pb-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 1rem;
+  color: $text-muted;
+
+  .pb-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid $green-light;
+    border-top-color: $green-mid;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ─── Error ───────────────────────────────────────────
+
+.pb-error {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: $text-muted;
+
+  .pb-error-icon { font-size: 3rem; }
+  h2 { color: #c62828; margin-top: 1rem; }
+}
+
+// ─── Page wrapper ────────────────────────────────────
+
+.pb-page {
+  max-width: 480px;
+  margin: 0 auto;
+  background: #f5f5f5;
+  min-height: 100vh;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+// ─── Hero ────────────────────────────────────────────
+
+.pb-hero {
+  position: relative;
+  background: linear-gradient(160deg, $green-primary 0%, $green-mid 100%);
+  padding: 2rem 1.5rem 1.5rem;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+}
+
+.pb-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.pb-hero-content { position: relative; }
+
+.pb-farm-photo-wrapper {
+  margin-bottom: 0.75rem;
+}
+.pb-farm-photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255,255,255,0.5);
+}
+.pb-farm-avatar {
+  font-size: 3.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.pb-farm-name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+  line-height: 1.2;
+}
+
+.pb-farm-location {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  margin: 0 0 0.75rem;
+}
+
+.pb-crop-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.pb-verified-badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1.2rem;
+  background: rgba(255,255,255,0.15);
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  .pb-badge-icon { font-size: 1rem; }
+}
+
+// ─── Batch info strip ────────────────────────────────
+
+.pb-batch-info {
+  display: flex;
+  justify-content: space-around;
+  background: $surface;
+  padding: 1rem 0.5rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.pb-info-item {
+  text-align: center;
+  flex: 1;
+  border-right: 1px solid #eee;
+
+  &:last-child { border-right: none; }
+}
+
+.pb-info-label {
+  display: block;
+  font-size: 0.7rem;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.2rem;
+}
+
+.pb-info-value {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: $text-dark;
+  word-break: break-all;
+}
+
+// ─── Timeline section ────────────────────────────────
+
+.pb-timeline-section {
+  padding: 1.5rem 1.25rem 2rem;
+}
+
+.pb-timeline-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: $green-primary;
+  margin: 0 0 0.25rem;
+}
+
+.pb-timeline-subtitle {
+  font-size: 0.82rem;
+  color: $text-muted;
+  margin: 0 0 1.5rem;
+}
+
+// ─── Timeline ────────────────────────────────────────
+
+.pb-timeline {
+  position: relative;
+  padding-left: 52px;
+}
+
+.pb-timeline-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+
+  &--last { margin-bottom: 0; }
+}
+
+.pb-timeline-line {
+  position: absolute;
+  left: -36px;       // alinhado ao centro do nó (52px - 16px/2 = 44... ajustado abaixo)
+  top: 40px;
+  bottom: -1.5rem;
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(46,125,50,0.4), rgba(46,125,50,0.1));
+}
+
+.pb-timeline-node {
+  position: absolute;
+  left: -52px;
+  top: 6px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.pb-timeline-card {
+  background: $surface;
+  border-radius: $radius;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.05);
+  border-left: 3px solid transparent;
+  transition: transform 0.15s;
+
+  &:active { transform: scale(0.99); }
+}
+
+.pb-tl-date {
+  font-size: 0.72rem;
+  color: $text-muted;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.02em;
+}
+
+.pb-tl-type {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.pb-tl-desc {
+  font-size: 0.88rem;
+  color: #333;
+  line-height: 1.45;
+}
+
+// ─── Footer ──────────────────────────────────────────
+
+.pb-footer {
+  background: $green-primary;
+  color: rgba(255,255,255,0.8);
+  text-align: center;
+  padding: 1.5rem 1rem;
+
+  .pb-footer-logo {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.25rem;
+  }
+
+  p { font-size: 0.78rem; margin: 0 0 0.5rem; }
+  small { font-size: 0.65rem; opacity: 0.6; word-break: break-all; }
+}
+

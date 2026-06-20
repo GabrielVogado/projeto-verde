@@ -1,0 +1,53 @@
+<div class="pv-page">
+  <header class="pv-header">
+    <button class="dash-logout" (click)="logout()" title="Sair">Sair</button>
+    <span class="pv-logo">🌱 Plano Verde</span>
+    <h1>Painel de Controle</h1>
+    <p class="pv-subtitle" *ngIf="producerName">Olá, {{ producerName }}</p>
+  </header>
+
+  <div *ngIf="loading" class="pv-loading pv-mx">Carregando propriedades...</div>
+  <div *ngIf="errorMessage" class="pv-alert pv-alert--error pv-mx">{{ errorMessage }}</div>
+
+  <!-- Grid de Propriedades -->
+  <section class="dash-grid" *ngIf="!loading">
+
+    <div *ngIf="farms.length === 0" class="pv-empty pv-mx">
+      Nenhuma propriedade cadastrada ainda.
+    </div>
+
+    <div *ngFor="let farm of farms"
+         class="dash-card"
+         (click)="goToFarm(farm)"
+         role="button"
+         [attr.aria-label]="'Acessar ' + farm.name">
+
+      <div class="dash-card__avatar">{{ getCropEmoji(farm.mainCrop) }}</div>
+
+      <div class="dash-card__body">
+        <h2 class="dash-card__name">{{ farm.name }}</h2>
+        <span class="dash-card__crop">{{ farm.mainCrop }}</span>
+        <p class="dash-card__location" *ngIf="farm.location">
+          📍 {{ farm.location }}
+        </p>
+      </div>
+
+      <div class="dash-card__stats">
+        <div class="dash-stat">
+          <span class="dash-stat__value">{{ farm.totalActivities }}</span>
+          <span class="dash-stat__label">Manejos</span>
+        </div>
+        <div class="dash-stat">
+          <span class="dash-stat__value">{{ farm.totalBatches }}</span>
+          <span class="dash-stat__label">Lotes</span>
+        </div>
+      </div>
+
+      <div class="dash-card__arrow">›</div>
+    </div>
+
+  </section>
+
+  <!-- FAB: adicionar propriedade -->
+  <button class="pv-fab" (click)="addFarm()" title="Cadastrar nova propriedade">+</button>
+</div>

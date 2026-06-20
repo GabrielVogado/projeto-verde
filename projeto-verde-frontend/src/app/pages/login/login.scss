@@ -1,0 +1,23 @@
+// Login — tela de acesso do produtor
+
+.login-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.login-hint {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+  text-align: center;
+  font-size: 0.78rem;
+  color: #888;
+  line-height: 1.5;
+
+  strong { color: var(--green-mid); }
+}

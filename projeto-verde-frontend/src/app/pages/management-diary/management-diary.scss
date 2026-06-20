@@ -1,0 +1,13 @@
+// Estilos específicos do Diário de Manejo
+// Design system global em styles.scss
+
+// Margem para não sobrepor o FAB com os cards
+.pv-activities {
+  padding-bottom: 7rem;
+}
+
+// FAB posicionado acima da barra de ação fixa no rodapé
+.pv-fab {
+  bottom: 5rem;
+}
+

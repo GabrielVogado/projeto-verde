@@ -1,0 +1,45 @@
+<div class="pv-page login-page">
+  <header class="pv-header">
+    <span class="pv-logo">🌱 Plano Verde</span>
+    <h1>Entrar</h1>
+    <p class="pv-subtitle">Acesse suas propriedades</p>
+  </header>
+
+  <form class="pv-card pv-card--form" (ngSubmit)="onSubmit()" novalidate>
+
+    <div *ngIf="errorMessage" class="pv-alert pv-alert--error">{{ errorMessage }}</div>
+
+    <div class="pv-field">
+      <label for="email">E-mail</label>
+      <input id="email"
+             name="email"
+             type="email"
+             class="pv-input"
+             placeholder="seu@email.com"
+             autocomplete="username"
+             [(ngModel)]="email"
+             [disabled]="loading" />
+    </div>
+
+    <div class="pv-field">
+      <label for="password">Senha</label>
+      <input id="password"
+             name="password"
+             type="password"
+             class="pv-input"
+             placeholder="••••••••"
+             autocomplete="current-password"
+             [(ngModel)]="password"
+             [disabled]="loading" />
+    </div>
+
+    <button type="submit" class="pv-btn pv-btn--primary login-btn" [disabled]="loading">
+      {{ loading ? 'Entrando...' : 'Entrar' }}
+    </button>
+
+    <p class="login-hint">
+      Acesso de demonstração:<br />
+      <strong>demo&#64;planoverde.com.br</strong> / <strong>demo123</strong>
+    </p>
+  </form>
+</div>

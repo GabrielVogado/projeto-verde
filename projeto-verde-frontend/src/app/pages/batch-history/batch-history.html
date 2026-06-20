@@ -1,0 +1,66 @@
+<div class="pv-page">
+  <header class="pv-header fp-header">
+    <button class="fp-back" (click)="goBack()">‹</button>
+    <div class="fp-header-content">
+      <span class="pv-logo">🌱 Plano Verde</span>
+      <h1>Histórico de Rastreabilidade</h1>
+      <p class="pv-subtitle">Todos os lotes fechados</p>
+    </div>
+  </header>
+
+  <!-- Filtros de data -->
+  <div class="bh-filters pv-card">
+    <h3 class="bh-filters__title">🔍 Filtrar por Período</h3>
+    <div class="bh-filters__row">
+      <div class="pv-field">
+        <label>De</label>
+        <input type="date" [(ngModel)]="filterFrom" class="pv-input" />
+      </div>
+      <div class="pv-field">
+        <label>Até</label>
+        <input type="date" [(ngModel)]="filterTo" class="pv-input" />
+      </div>
+    </div>
+    <div class="pv-btn-group">
+      <button class="pv-btn pv-btn--primary" (click)="loadHistory()" [disabled]="loading">
+        Filtrar
+      </button>
+      <button class="pv-btn pv-btn--ghost" (click)="clearFilters()" *ngIf="filterFrom || filterTo">
+        Limpar
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="pv-loading pv-mx">Carregando...</div>
+  <div *ngIf="errorMessage" class="pv-alert pv-alert--error pv-mx">{{ errorMessage }}</div>
+
+  <!-- Tabela de lotes -->
+  <div class="bh-list" *ngIf="!loading">
+    <div *ngIf="batches.length === 0" class="pv-empty pv-mx">
+      Nenhum lote encontrado para o período selecionado.
+    </div>
+
+    <div class="bh-row" *ngFor="let batch of batches">
+      <div class="bh-row__qr">
+        <img [src]="getQrUrl(batch.publicId)" alt="QR" class="bh-qr-img" loading="lazy" />
+      </div>
+
+      <div class="bh-row__info">
+        <div class="bh-row__label">{{ batch.label || 'Sem nome' }}</div>
+        <div class="bh-row__date">{{ batch.closedAt | date:'dd/MM/yyyy HH:mm' }}</div>
+        <div class="bh-row__meta">
+          <span class="bh-badge bh-badge--activities">{{ batch.activityCount }} manejo(s)</span>
+        </div>
+      </div>
+
+      <button class="bh-row__view" (click)="viewPublic(batch.publicId)" title="Ver portal público">
+        <span>👁️</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Contador de resultados -->
+  <div class="bh-count pv-mx" *ngIf="!loading && batches.length > 0">
+    {{ batches.length }} lote(s) encontrado(s)
+  </div>
+</div>

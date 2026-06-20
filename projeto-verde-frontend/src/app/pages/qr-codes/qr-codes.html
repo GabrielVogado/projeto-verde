@@ -1,0 +1,72 @@
+<div class="pv-page">
+
+  <!-- ══ IMPRESSÃO EM LOTE (somente no print) ══ -->
+  <div class="qr-print-grid">
+    <div *ngFor="let item of selectedItems.length > 0 ? selectedItems : items"
+         class="qr-print-card">
+      <div class="qr-print-card__farm">{{ item.farmName }}</div>
+      <img [src]="item.qrUrl" alt="QR" class="qr-print-card__img" />
+      <div class="qr-print-card__label">{{ item.label || 'Lote #' + item.id }}</div>
+      <div class="qr-print-card__id">{{ item.publicId }}</div>
+      <div class="qr-print-card__brand">🌱 Plano Verde</div>
+    </div>
+  </div>
+
+  <!-- ══ CONTEÚDO NORMAL (oculto no print) ══ -->
+  <div class="no-print">
+    <header class="pv-header fp-header">
+      <button class="fp-back" (click)="goBack()">‹</button>
+      <div class="fp-header-content">
+        <span class="pv-logo">🌱 Plano Verde</span>
+        <h1>Central de QR Codes</h1>
+        <p class="pv-subtitle">{{ items.length }} código(s) gerado(s)</p>
+      </div>
+    </header>
+
+    <!-- Barra de ações -->
+    <div class="qr-toolbar" *ngIf="!loading && items.length > 0">
+      <button class="pv-btn pv-btn--ghost qr-toolbar__btn" (click)="selectAll()">
+        {{ allSelected ? '✗ Desmarcar todos' : '✓ Selecionar todos' }}
+      </button>
+      <button class="pv-btn pv-btn--primary qr-toolbar__btn" (click)="printSelected()">
+        🖨️ Imprimir {{ selectedItems.length > 0 ? '(' + selectedItems.length + ')' : 'todos' }}
+      </button>
+    </div>
+
+    <div *ngIf="loading" class="pv-loading pv-mx">Carregando...</div>
+    <div *ngIf="errorMessage" class="pv-alert pv-alert--error pv-mx">{{ errorMessage }}</div>
+
+    <!-- Grid de QR Codes -->
+    <div *ngIf="!loading && items.length === 0" class="pv-empty pv-mx">
+      Nenhum lote fechado encontrado. Feche um lote para gerar QR Codes.
+    </div>
+
+    <div class="qr-grid" *ngIf="!loading && items.length > 0">
+      <div *ngFor="let item of items"
+           class="qr-card"
+           [class.qr-card--selected]="item.selected">
+
+        <!-- Checkbox de seleção -->
+        <div class="qr-card__check" (click)="toggleSelect(item)">
+          <span class="qr-card__check-box" [class.qr-card__check-box--checked]="item.selected">
+            {{ item.selected ? '✓' : '' }}
+          </span>
+        </div>
+
+        <!-- QR Code -->
+        <img [src]="item.qrUrl" alt="QR Code" class="qr-card__img" loading="lazy" />
+
+        <!-- Info -->
+        <div class="qr-card__label">{{ item.label || 'Lote #' + item.id }}</div>
+        <div class="qr-card__date">{{ item.closedAt | date:'dd/MM/yy' }}</div>
+        <div class="qr-card__meta">{{ item.activityCount }} manejo(s)</div>
+
+        <!-- Ações -->
+        <div class="qr-card__actions">
+          <button class="qr-card__action-btn" (click)="viewPublic(item.publicId)" title="Ver portal público">👁️</button>
+          <button class="qr-card__action-btn" (click)="copyLink(item.publicUrl)" title="Copiar link">🔗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
